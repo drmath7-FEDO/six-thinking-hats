@@ -1,0 +1,11 @@
+/* index.css */
+@import './theme.css';
+@import './App.css';
+
+/* Core resets for HTML/Body elements */
+html, body, #root {
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  background-color: #0b0f19;
+}

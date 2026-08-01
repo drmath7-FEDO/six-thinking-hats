@@ -1,0 +1,129 @@
+/* theme.css */
+
+/* Define base variables for each hat theme */
+:root {
+  /* Default App Theme (Dark Mode Base) */
+  --bg-primary: #0b0f19;
+  --bg-secondary: rgba(17, 24, 39, 0.7);
+  --border-color: rgba(255, 255, 255, 0.08);
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --transition-speed: 0.8s;
+
+  /* Theme-specific variables (fallback/default to Blue Hat structure) */
+  --theme-color: #2563eb;
+  --theme-color-rgb: 37, 99, 235;
+  --theme-light: #60a5fa;
+  --theme-gradient: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+  --theme-glow: 0 0 30px rgba(37, 99, 235, 0.25);
+  --theme-glow-intense: 0 0 50px rgba(37, 99, 235, 0.4);
+}
+
+/* 1. White Hat Theme (Information & Facts) */
+.hat-theme-white {
+  --theme-color: #e5e7eb;
+  --theme-color-rgb: 229, 231, 235;
+  --theme-light: #f9fafb;
+  --theme-gradient: linear-gradient(135deg, #374151 0%, #111827 100%);
+  --theme-glow: 0 0 30px rgba(229, 231, 235, 0.15);
+  --theme-glow-intense: 0 0 50px rgba(229, 231, 235, 0.3);
+}
+
+/* 2. Red Hat Theme (Feelings & Emotion) */
+.hat-theme-red {
+  --theme-color: #ef4444;
+  --theme-color-rgb: 239, 68, 68;
+  --theme-light: #f87171;
+  --theme-gradient: linear-gradient(135deg, #7f1d1d 0%, #111827 100%);
+  --theme-glow: 0 0 30px rgba(239, 68, 68, 0.25);
+  --theme-glow-intense: 0 0 50px rgba(239, 68, 68, 0.45);
+}
+
+/* 3. Black Hat Theme (Caution & Risks) */
+.hat-theme-black {
+  --theme-color: #4b5563;
+  --theme-color-rgb: 75, 85, 99;
+  --theme-light: #9ca3af;
+  --theme-gradient: linear-gradient(135deg, #1f2937 0%, #030712 100%);
+  --theme-glow: 0 0 30px rgba(75, 85, 99, 0.2);
+  --theme-glow-intense: 0 0 50px rgba(17, 24, 39, 0.6);
+  --border-color: rgba(255, 255, 255, 0.05);
+}
+
+/* 4. Yellow Hat Theme (Optimism & Benefits) */
+.hat-theme-yellow {
+  --theme-color: #eab308;
+  --theme-color-rgb: 234, 179, 8;
+  --theme-light: #fde047;
+  --theme-gradient: linear-gradient(135deg, #713f12 0%, #111827 100%);
+  --theme-glow: 0 0 30px rgba(234, 179, 8, 0.25);
+  --theme-glow-intense: 0 0 50px rgba(234, 179, 8, 0.45);
+}
+
+/* 5. Green Hat Theme (Creativity & Growth) */
+.hat-theme-green {
+  --theme-color: #10b981;
+  --theme-color-rgb: 16, 185, 129;
+  --theme-light: #6ee7b7;
+  --theme-gradient: linear-gradient(135deg, #064e3b 0%, #111827 100%);
+  --theme-glow: 0 0 30px rgba(16, 185, 129, 0.25);
+  --theme-glow-intense: 0 0 50px rgba(16, 185, 129, 0.45);
+}
+
+/* 6. Blue Hat Theme (Process & Summary) */
+.hat-theme-blue {
+  --theme-color: #3b82f6;
+  --theme-color-rgb: 59, 130, 246;
+  --theme-light: #93c5fd;
+  --theme-gradient: linear-gradient(135deg, #1e3a8a 0%, #111827 100%);
+  --theme-glow: 0 0 30px rgba(59, 130, 246, 0.25);
+  --theme-glow-intense: 0 0 50px rgba(59, 130, 246, 0.45);
+}
+
+/* Base style class setup for animated transitions */
+.app-container {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(var(--theme-color-rgb), 0.12) 0, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(var(--theme-color-rgb), 0.08) 0, transparent 50%),
+    var(--theme-gradient);
+  color: var(--text-primary);
+  font-family: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+  transition: background var(--transition-speed) ease-in-out,
+              background-image var(--transition-speed) ease-in-out;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.app-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(var(--theme-color-rgb), 0.3), transparent);
+  transition: background var(--transition-speed) ease-in-out;
+}
+
+/* Custom Hat Icons colors */
+.hat-icon-white { fill: #f3f4f6; stroke: #9ca3af; }
+.hat-icon-red { fill: #ef4444; stroke: #b91c1c; }
+.hat-icon-black { fill: #1f2937; stroke: #111827; }
+.hat-icon-yellow { fill: #f59e0b; stroke: #d97706; }
+.hat-icon-green { fill: #10b981; stroke: #047857; }
+.hat-icon-blue { fill: #3b82f6; stroke: #1d4ed8; }
+
+/* SVG Pulse effect */
+@keyframes hat-pulse {
+  0% { transform: translateY(0px) scale(1); filter: drop-shadow(0 4px 6px rgba(var(--theme-color-rgb), 0.2)); }
+  50% { transform: translateY(-5px) scale(1.03); filter: drop-shadow(0 15px 15px rgba(var(--theme-color-rgb), 0.45)); }
+  100% { transform: translateY(0px) scale(1); filter: drop-shadow(0 4px 6px rgba(var(--theme-color-rgb), 0.2)); }
+}
+
+.hat-animated {
+  animation: hat-pulse 4s ease-in-out infinite;
+}

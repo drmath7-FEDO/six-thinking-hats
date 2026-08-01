@@ -1,0 +1,1046 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+/* App.css */
+
+/* Global resets & typography */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  font-family: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #0b0f19;
+  color: #f3f4f6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Layout Elements */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 2rem;
+  background: rgba(11, 15, 25, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-color);
+  z-index: 50;
+  position: sticky;
+  top: 0;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--theme-color);
+  filter: drop-shadow(0 0 8px rgba(var(--theme-color-rgb), 0.5));
+  transition: color 0.5s, filter 0.5s;
+}
+
+.logo-text {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  background: linear-gradient(135deg, #ffffff 50%, var(--theme-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Glassmorphism Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: 0.75rem;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid transparent;
+}
+
+.btn-primary {
+  background: rgba(var(--theme-color-rgb), 0.85);
+  color: #ffffff;
+  border-color: rgba(var(--theme-color-rgb), 0.3);
+  box-shadow: 0 4px 12px rgba(var(--theme-color-rgb), 0.2);
+}
+
+.btn-primary:hover {
+  background: rgba(var(--theme-color-rgb), 1);
+  box-shadow: var(--theme-glow);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  color: #e5e7eb;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn-danger {
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.btn-danger:hover {
+  background: rgba(239, 68, 68, 0.35);
+  color: #ffffff;
+}
+
+.btn-icon-only {
+  padding: 0.625rem;
+  border-radius: 0.75rem;
+}
+
+/* Sidebar and Main Layout */
+.app-workspace {
+  display: flex;
+  flex: 1;
+  position: relative;
+}
+
+.sidebar {
+  width: 280px;
+  background: rgba(11, 15, 25, 0.4);
+  border-right: 1px solid var(--border-color);
+  padding: 1.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  transition: width 0.3s ease;
+  overflow-y: auto;
+}
+
+.main-content {
+  flex: 1;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Home / Welcome Screen */
+.welcome-card {
+  background: rgba(17, 24, 39, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-color);
+  border-radius: 1.5rem;
+  padding: 3rem;
+  text-align: center;
+  max-width: 800px;
+  margin: 2rem auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.welcome-title {
+  font-size: 2.25rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, #ffffff 40%, var(--theme-color) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.welcome-subtitle {
+  color: var(--text-secondary);
+  font-size: 1.125rem;
+  margin-bottom: 2.5rem;
+  line-height: 1.6;
+}
+
+.welcome-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  text-align: left;
+}
+
+.form-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.form-input {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: all 0.3s;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--theme-color);
+  box-shadow: 0 0 0 3px rgba(var(--theme-color-rgb), 0.15);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Hats Timeline (Progress Bar) */
+.timeline-container {
+  margin-bottom: 2rem;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  border-radius: 1rem;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.timeline-line {
+  position: absolute;
+  top: 50%;
+  left: 3rem;
+  right: 3rem;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  z-index: 1;
+  transform: translateY(-50%);
+}
+
+.timeline-progress {
+  position: absolute;
+  top: 50%;
+  left: 3rem;
+  height: 2px;
+  background: var(--theme-color);
+  z-index: 2;
+  transform: translateY(-50%);
+  transition: width 0.5s ease, background 0.8s ease;
+}
+
+.timeline-step {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.step-indicator {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: #111827;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  color: var(--text-secondary);
+}
+
+.timeline-step:hover .step-indicator {
+  border-color: var(--theme-color);
+  transform: scale(1.1);
+}
+
+.timeline-step.active .step-indicator {
+  background: var(--theme-color);
+  border-color: #ffffff;
+  box-shadow: var(--theme-glow);
+  color: #ffffff;
+  transform: scale(1.15);
+}
+
+.timeline-step.completed .step-indicator {
+  border-color: var(--theme-color);
+  background: rgba(var(--theme-color-rgb), 0.15);
+  color: var(--theme-color);
+}
+
+.step-hat-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.step-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: color 0.4s;
+}
+
+.timeline-step.active .step-label {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Walkthrough Two-Panel Workspace */
+.workspace-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 2rem;
+  flex: 1;
+  min-height: 500px;
+}
+
+@media (max-width: 900px) {
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.glass-panel {
+  background: rgba(17, 24, 39, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-color);
+  border-radius: 1.25rem;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  transition: box-shadow 0.8s, border-color 0.8s;
+  position: relative;
+}
+
+.glass-panel:hover {
+  border-color: rgba(var(--theme-color-rgb), 0.25);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2), 0 0 20px rgba(var(--theme-color-rgb), 0.05);
+}
+
+/* Hat Details (Left Panel) */
+.hat-header {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.hat-badge-icon {
+  width: 4rem;
+  height: 4rem;
+  padding: 0.5rem;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  transition: border-color 0.8s;
+}
+
+.hat-title-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.hat-sub {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--theme-light);
+  transition: color 0.8s;
+}
+
+.hat-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+}
+
+.hat-description {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.prompt-list-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 0.875rem;
+  padding: 1.25rem;
+}
+
+.prompt-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  color: var(--theme-light);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.prompt-items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.prompt-item {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+.prompt-bullet {
+  color: var(--theme-color);
+  font-weight: bold;
+}
+
+/* Editor Section (Right Panel) */
+.editor-wrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.editor-textarea {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 0.875rem;
+  padding: 1.25rem;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.6;
+  resize: none;
+  min-height: 250px;
+  transition: all 0.3s;
+}
+
+.editor-textarea:focus {
+  outline: none;
+  border-color: var(--theme-color);
+  box-shadow: 0 0 15px rgba(var(--theme-color-rgb), 0.15);
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.editor-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+/* AI Assistant panel */
+.ai-assistant-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: rgba(var(--theme-color-rgb), 0.03);
+  border: 1px solid rgba(var(--theme-color-rgb), 0.12);
+  border-radius: 0.875rem;
+  padding: 1.25rem;
+}
+
+.ai-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ai-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--theme-light);
+}
+
+.ai-content {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: #e5e7eb;
+  max-height: 200px;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+.ai-suggestion-box {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  white-space: pre-wrap;
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Session List in Sidebar */
+.session-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  overflow-y: auto;
+  max-height: 300px;
+}
+
+.session-item {
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+}
+
+.session-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.session-item.active {
+  background: rgba(var(--theme-color-rgb), 0.15);
+  border-color: rgba(var(--theme-color-rgb), 0.35);
+  color: #ffffff;
+}
+
+.session-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.session-date {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+}
+
+/* Action Bar below Workspace */
+.workspace-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+
+/* Dashboard Report View */
+.report-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.report-card {
+  background: rgba(17, 24, 39, 0.4);
+  border: 1px solid var(--border-color);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 200px;
+  position: relative;
+  overflow: hidden;
+}
+
+.report-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 0.75rem;
+}
+
+.report-card-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.report-card-content {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: #e5e7eb;
+  white-space: pre-wrap;
+  flex: 1;
+}
+
+/* Report Header Title — gradient text on screen */
+.report-header-title {
+  font-size: 2.25rem;
+  font-weight: 800;
+  margin: 0.75rem 0;
+  background: linear-gradient(135deg, #ffffff 40%, var(--theme-color) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.3;
+}
+
+/* Synthesis Report Section (Full Width Blue Hat synthesis) */
+.synthesis-section {
+  grid-column: 1 / -1;
+  background: rgba(30, 58, 138, 0.15);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  border-radius: 1.25rem;
+  padding: 2.25rem;
+  box-shadow: 0 0 25px rgba(59, 130, 246, 0.06);
+}
+
+.synthesis-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(59, 130, 246, 0.15);
+  padding-bottom: 1rem;
+}
+
+.synthesis-title-area {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.synthesis-body {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #e5e7eb;
+  white-space: pre-wrap;
+}
+
+.synthesis-body h3 {
+  font-size: 1.125rem;
+  margin: 1.5rem 0 0.75rem 0;
+  color: var(--theme-light);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 0.25rem;
+}
+
+.synthesis-body h3:first-of-type {
+  margin-top: 0;
+}
+
+.synthesis-body p {
+  margin-bottom: 1rem;
+}
+
+.synthesis-body ul, .synthesis-body ol {
+  margin-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.synthesis-body li {
+  margin-bottom: 0.5rem;
+}
+
+/* Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(3, 7, 18, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.modal-content {
+  background: rgba(17, 24, 39, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.25rem;
+  padding: 2.25rem;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ================================================================
+   PDF Export Mode — print-friendly light theme
+   Applied via JS class toggle before html2canvas capture
+   ================================================================ */
+
+.pdf-export-mode {
+  background: #ffffff !important;
+  color: #1a1a2e !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+}
+
+/* Report Header → White with black text and border */
+.pdf-export-mode .report-print-header {
+  background: #ffffff !important;
+  border-bottom: 2px solid #000000 !important;
+  border-radius: 0 !important;
+  padding: 2rem 1rem !important;
+  box-shadow: none !important;
+  margin-bottom: 1.5rem;
+}
+
+.pdf-export-mode .report-header-subtitle {
+  color: #555555 !important;
+}
+
+.pdf-export-mode .report-header-title {
+  background: none !important;
+  -webkit-background-clip: unset !important;
+  -webkit-text-fill-color: #000000 !important;
+  color: #000000 !important;
+  font-size: 1.75rem;
+}
+
+.pdf-export-mode .report-header-meta {
+  color: #333333 !important;
+}
+
+.pdf-export-mode .report-header-meta span {
+  color: #333333 !important;
+}
+
+/* Report Grid → 1-col layout for better reading focus */
+.pdf-export-mode .report-grid {
+  display: block !important;
+  margin-top: 1.5rem !important;
+}
+
+/* Report Cards → solid white backgrounds, break before each card */
+.pdf-export-mode .report-card {
+  background: #ffffff !important;
+  border: 1px solid #000000 !important;
+  border-radius: 0 !important;
+  padding: 1.25rem 1.5rem !important;
+  margin-bottom: 1.5rem !important;
+  min-height: unset !important;
+  overflow: visible !important;
+  box-shadow: none !important;
+  page-break-before: always !important;
+  break-before: page !important;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+/* Don't break before the very first card if it's immediately after the header */
+.pdf-export-mode .report-grid .report-card:first-child {
+  page-break-before: auto !important;
+  break-before: auto !important;
+}
+
+/* Hat-specific colors for titles, icons, and top borders in print */
+.pdf-export-mode .report-card-white {
+  border-top: 4px solid #64748b !important;
+}
+.pdf-export-mode .report-card-white .report-card-title,
+.pdf-export-mode .report-card-white .hat-badge-icon svg {
+  color: #64748b !important;
+}
+
+.pdf-export-mode .report-card-red {
+  border-top: 4px solid #ef4444 !important;
+}
+.pdf-export-mode .report-card-red .report-card-title,
+.pdf-export-mode .report-card-red .hat-badge-icon svg {
+  color: #ef4444 !important;
+}
+
+.pdf-export-mode .report-card-black {
+  border-top: 4px solid #4b5563 !important;
+}
+.pdf-export-mode .report-card-black .report-card-title,
+.pdf-export-mode .report-card-black .hat-badge-icon svg {
+  color: #4b5563 !important;
+}
+
+.pdf-export-mode .report-card-yellow {
+  border-top: 4px solid #eab308 !important;
+}
+.pdf-export-mode .report-card-yellow .report-card-title,
+.pdf-export-mode .report-card-yellow .hat-badge-icon svg {
+  color: #ca8a04 !important;
+}
+
+.pdf-export-mode .report-card-green {
+  border-top: 4px solid #10b981 !important;
+}
+.pdf-export-mode .report-card-green .report-card-title,
+.pdf-export-mode .report-card-green .hat-badge-icon svg {
+  color: #059669 !important;
+}
+
+/* Card Headers & Text → dark ink colors */
+.pdf-export-mode .report-card-header {
+  border-bottom: 1px solid #000000 !important;
+}
+
+.pdf-export-mode .report-card-title {
+  font-size: 1.125rem !important;
+  font-weight: 800 !important;
+}
+
+.pdf-export-mode .report-card-header span {
+  color: #333333 !important;
+}
+
+.pdf-export-mode .report-card-content {
+  color: #000000 !important;
+  font-size: 0.8125rem !important;
+  line-height: 1.65 !important;
+}
+
+/* Hat badge icons → solid backgrounds for print */
+.pdf-export-mode .hat-badge-icon {
+  background: #ffffff !important;
+  border: 1px solid #000000 !important;
+  box-shadow: none !important;
+}
+
+/* Character count → subtle */
+.pdf-export-mode .report-card > div:last-child {
+  color: #555555 !important;
+}
+
+/* Synthesis Section → Blue Hat */
+.pdf-export-mode .synthesis-section {
+  background: #ffffff !important;
+  border: 2px solid #000000 !important;
+  border-top: 4px solid #3b82f6 !important;
+  border-radius: 0 !important;
+  padding: 1.5rem 2rem !important;
+  box-shadow: none !important;
+  page-break-before: always !important;
+  break-before: page !important;
+  page-break-inside: avoid;
+  break-inside: avoid;
+  margin-top: 0.5rem;
+}
+
+.pdf-export-mode .synthesis-header {
+  border-bottom: 1px solid #000000 !important;
+}
+
+.pdf-export-mode .synthesis-header h3 {
+  color: #2563eb !important;
+}
+
+.pdf-export-mode .synthesis-header .hat-sub {
+  color: #3b82f6 !important;
+}
+
+.pdf-export-mode .synthesis-header span {
+  color: #333333 !important;
+}
+
+.pdf-export-mode .synthesis-body {
+  color: #000000 !important;
+}
+
+.pdf-export-mode .synthesis-body h3 {
+  color: #000000 !important;
+  border-bottom: 1px solid #000000 !important;
+}
+
+.pdf-export-mode .synthesis-body p {
+  color: #000000 !important;
+}
+
+.pdf-export-mode .synthesis-body li {
+  color: #000000 !important;
+}
+
+.pdf-export-mode .synthesis-body strong {
+  color: #000000 !important;
+}
+
+/* Hide interactive elements in PDF */
+.pdf-export-mode .no-print,
+.pdf-export-mode button {
+  display: none !important;
+}
+
+/* Gap between sections */
+.pdf-export-mode > div:first-child {
+  gap: 0 !important;
+}
+
+/* ================================================================
+   Markdown Styles (Used in ReportView)
+   ================================================================ */
+.md-heading {
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+.md-h3 {
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+.md-h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--theme-light);
+}
+.md-list-item {
+  margin-left: 1.5rem;
+  margin-bottom: 0.35rem;
+}
+.md-list-item.disc {
+  list-style-type: disc;
+}
+.md-list-item.decimal {
+  list-style-type: decimal;
+}
+.md-paragraph {
+  margin-bottom: 0.75rem;
+  line-height: 1.6;
+}
+.md-bold {
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* Override Markdown colors for PDF */
+.pdf-export-mode .md-h3,
+.pdf-export-mode .md-h4,
+.pdf-export-mode .md-bold {
+  color: #000000 !important;
+}
+
+/* ================================================================
+   Browser Print (@media print) — Ctrl+P
+   ================================================================ */
+@media print {
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+  .app-header, .timeline-container, .workspace-actions, .sidebar, .btn, .ai-assistant-container, .no-print {
+    display: none !important;
+  }
+  .main-content {
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+  }
+  .report-grid {
+    display: block;
+  }
+  .report-card {
+    page-break-inside: avoid;
+    break-inside: avoid;
+    border: 1px solid #ddd;
+    color: #000;
+    background: #fff;
+    margin-bottom: 1.5rem;
+    box-shadow: none;
+  }
+  .report-header-title {
+    background: none;
+    -webkit-background-clip: unset;
+    -webkit-text-fill-color: #000000;
+    color: #000000;
+  }
+  .synthesis-section {
+    page-break-inside: avoid;
+    break-inside: avoid;
+    border: 2px solid #000;
+    color: #000;
+    background: #fff;
+    box-shadow: none;
+  }
+}
